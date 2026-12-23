@@ -1,6 +1,6 @@
-/* Best UI/UX Design Agency
+/* Mobile App Design Firms
    The idea: the page is a design canvas. Headlines are selected frames,
-   agencies are frames on the canvas, trade-offs are critique stickies. */
+   firms are frames on the canvas, trade-offs are critique stickies. */
 
 :root {
   color-scheme: light dark;
@@ -311,3 +311,5 @@ td:first-child a { font-weight: 600; color: var(--ink); }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--badge); color: #fff; border-radius: 6px; }
 .skip:focus { top: 12px; }
+
+.logo.initials { display: inline-grid; place-items: center; flex: none; background: var(--badge); color: #fff; border-color: var(--badge); font-family: var(--display); font-weight: 600; line-height: 1; }

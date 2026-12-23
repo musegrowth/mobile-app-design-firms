@@ -1,96 +1,79 @@
-// One page per discipline, at /<slug>/. An agency appears on a discipline
-// page when its `disciplines` list in agencies.mjs includes the slug.
+// One page per category, at /<slug>/. A firm appears on a category page
+// when its `disciplines` list in agencies.mjs includes the slug.
 
 export const disciplines = [
   {
-    slug: "product-design",
-    name: "Product UI/UX",
-    title: "Best product UI/UX design agencies for 2027",
-    short: "SaaS platforms, web apps and internal tools: flows, interfaces and the hundred screens nobody puts in a case study.",
+    slug: "design-and-development",
+    name: "Design and development",
+    title: "Best mobile app design and development firms for 2027",
+    short: "Firms that design the app and build it too, so one team owns it from first sketch to the App Store.",
     intro:
-      "Product design is the work inside the login: onboarding, settings, permissions, tables, empty states and the flows people repeat every day. Every agency below has shipped product UI that someone uses for work, not only marketing pages.",
+      "Hiring one firm to design and build your app means fewer handovers and fewer surprises about what is feasible. Every firm below builds apps with its own engineers, in native iOS and Android, cross-platform frameworks, or both.",
     askToSee: [
-      "A settings or permissions screen, not only the dashboard",
-      "Empty, loading and error states for one feature",
-      "A bulk action or a table with filters",
-      "The design file handed to engineers, with its components and notes",
-      "One flow they redesigned, with the metric that moved",
+      "An app you can download today that they designed and built",
+      "Who on the team designs and who builds, and how they work together",
+      "How they test on real devices before release",
+      "Their App Store and Google Play submission process",
+      "What happens after launch: updates, crashes and OS releases",
     ],
     faqs: [
-      { q: "How long does a product design engagement take?", a: "A focused redesign of one core flow takes four to eight weeks. A new product or a full redesign with research usually takes three to six months, and many teams then keep a designer on a monthly basis." },
-      { q: "Should the agency do research, or can we skip it?", a: "If you already have usage data and customer calls, a few days of synthesis is often enough. If the product question is still open, budget two to four weeks of research before any screens, or the redesign repeats today's guesses." },
-      { q: "What should we own at the end?", a: "The full design files with every component, the prototype, the research notes and the right to change all of it. Put that in the contract, not in a closing email." },
+      { q: "Native, Flutter or React Native?", a: "Native iOS and Android give the best performance and the closest fit to each platform, at the cost of two codebases. Flutter and React Native share one codebase across both, which is cheaper and faster for most business apps. A good firm will recommend one for your app and explain the trade-off." },
+      { q: "How long does it take to design and build an app?", a: "A focused MVP usually takes three to four months. A full app with accounts, payments and an admin panel commonly takes six to nine months, followed by ongoing updates." },
+      { q: "Who owns the code and designs?", a: "You should. Put ownership of the source code, design files and app store accounts in the contract, and make sure the apps are published under your own developer accounts." },
     ],
   },
   {
-    slug: "website-design",
-    name: "Website design",
-    title: "Best website design agencies for product companies, 2027",
-    short: "Marketing sites, launches and redesigns, with or without the build.",
+    slug: "fintech-app-design",
+    name: "Fintech apps",
+    title: "Best fintech app design firms for 2027",
+    short: "Banking, payments, wallets and investing apps, where trust and clarity decide whether people stay.",
     intro:
-      "A product company's website has to explain something complex to a stranger in a few seconds, then hand them to sign-up or sales. These agencies design that site, and most of them can build it too.",
+      "Money apps have to feel safe while asking people to do risky things: link accounts, verify identity, move funds. These firms list fintech or banking among the industries they work in and show financial products in their work.",
     askToSee: [
-      "A site they redesigned, with traffic or conversion before and after",
-      "The CMS your marketing team will edit, as they handed it over",
-      "A pricing page and a product page, not only the home page",
-      "How the site performs on a phone over a slow connection",
+      "An onboarding and identity verification flow they designed",
+      "How they show balances, pending transactions and errors",
+      "Their experience with regulated reviews and compliance teams",
+      "Accessibility work, since banking apps serve everyone",
     ],
     faqs: [
-      { q: "Webflow, WordPress or custom code?", a: "Webflow suits marketing teams who want to edit without engineers. WordPress suits content-heavy sites with many authors. Custom code makes sense only when the site is part of the product. Ask the agency which it builds in most, and pick a partner whose default matches yours." },
-      { q: "What does a product website redesign cost?", a: "A focused site of five to ten pages usually starts around $10,000 to $25,000 with a mid-market studio. Large sites with custom illustration, motion and many templates can pass $100,000." },
+      { q: "Does a fintech app need a specialist firm?", a: "It helps. Firms that have shipped financial apps already know the patterns for verification, security prompts and transaction states, and they expect compliance reviews in the schedule." },
+      { q: "What slows fintech app projects down?", a: "Usually compliance and banking-partner reviews, not design. Ask the firm to plan review rounds with your legal team from the start." },
     ],
   },
   {
-    slug: "mobile-app-design",
-    name: "Mobile app design",
-    title: "Best mobile app design agencies for 2027",
-    short: "iOS and Android apps, designed for thumbs, notifications and offline moments.",
+    slug: "healthcare-app-design",
+    name: "Healthcare apps",
+    title: "Best healthcare app design firms for 2027",
+    short: "Health, wellness and medical apps that have to be clear for every patient and careful with their data.",
     intro:
-      "Mobile design lives with tight space, platform rules and people using one hand on a train. These agencies have apps in the App Store and Google Play that real customers use.",
+      "Healthcare apps serve people who may be unwell, stressed or older, and they handle sensitive data. These firms list healthcare among the industries they work in.",
     askToSee: [
-      "An app you can download today, not only screenshots",
-      "How they handle iOS and Android differences",
-      "Onboarding, permission prompts and push notification design",
-      "Offline and poor-connection states",
+      "A healthcare app they worked on, and who used it",
+      "How they design for low vision, large text and screen readers",
+      "How they handle consent and sensitive data on screen",
+      "Their experience with HIPAA or GDPR requirements",
+    ],
+    faqs: [
+      { q: "What makes healthcare app design different?", a: "Accessibility and trust matter more than polish. Text must scale, flows must be forgiving, and every request for personal data needs a clear reason." },
+      { q: "Does the design firm handle compliance?", a: "Not on its own. The firm should design for your compliance rules, but your legal and security teams own them. Ask how the firm has worked with those teams before." },
+    ],
+  },
+  {
+    slug: "consumer-app-design",
+    name: "Consumer apps",
+    title: "Best consumer app design firms for 2027",
+    short: "Shopping, travel, delivery and lifestyle apps that compete for a place on someone's home screen.",
+    intro:
+      "Consumer apps live or die on the first session and the reasons to come back. These firms have designed apps for retail, travel, delivery and lifestyle brands that real customers use every day.",
+    askToSee: [
+      "An app with ratings you can read in the App Store",
+      "Their onboarding and first-session design",
+      "How they designed notifications people don't turn off",
+      "Retention or conversion numbers from one app they worked on",
     ],
     faqs: [
       { q: "Should we design iOS and Android separately?", a: "Usually one design system with platform-specific details: navigation, controls and system dialogs follow each platform. Fully separate designs double the work and are rarely worth it." },
-      { q: "Do we need the agency to build the app too?", a: "Not always, but an agency that also builds will catch what isn't feasible before you pay for it. If your engineers build it, ask for a design QA round on real devices." },
-    ],
-  },
-  {
-    slug: "design-systems",
-    name: "Design systems",
-    title: "Best design system agencies for 2027",
-    short: "Components, tokens and documentation that let your own team ship consistent UI.",
-    intro:
-      "A design system is only worth paying for if your team still uses it a year later. These agencies list design systems as a core service and show systems in their portfolios, not only one-off UI kits.",
-    askToSee: [
-      "A system still in use a year after handover",
-      "How the design tokens map to code",
-      "Their documentation for one component, with its states and rules",
-      "How they decided what not to include",
-    ],
-    faqs: [
-      { q: "When is it too early for a design system?", a: "If you have one product and two designers, a well-kept component library is enough. A full system pays off when several teams or products share UI, or when inconsistency is slowing engineers down." },
-      { q: "Design system or UI kit?", a: "A UI kit is a set of components. A design system adds the tokens, rules, documentation and the process for changing them. Agencies use both words loosely, so ask to see the documentation." },
-    ],
-  },
-  {
-    slug: "branding",
-    name: "Branding",
-    title: "Best branding agencies for digital products, 2027",
-    short: "Identity, logo and visual language that work in the product, not just on a slide.",
-    intro:
-      "For a digital product, the brand has to survive inside a dense interface as well as on a billboard. These agencies do brand identity alongside product and web design, so the identity is tested where customers actually see it.",
-    askToSee: [
-      "The brand applied inside a real product screen",
-      "The guidelines document they handed over",
-      "How the identity works at 16 pixels: favicon and app icon",
-      "A rebrand and how the old customers reacted",
-    ],
-    faqs: [
-      { q: "Should we rebrand and redesign the product at the same time?", a: "Only if the product changes enough that customers would notice anyway. Otherwise rebrand first, apply it to the website, and roll it into the product over the next few releases." },
+      { q: "How do we judge a consumer app firm's work?", a: "Download their apps and use them for a day. Read the recent reviews in each store. Then ask what they would change now, and why." },
     ],
   },
 ];

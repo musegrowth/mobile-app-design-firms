@@ -1,5 +1,5 @@
 // Page templates. Every renderer takes `ctx`:
-//   ctx.href(routeKey)  -> link to a page ("/agencies/clay/" or "#agency-clay")
+//   ctx.href(routeKey)  -> link to a page ("/firms/fueled/" or "#firm-fueled")
 //   ctx.logo(file)      -> image src for a logo
 // so the same markup builds the real site and the single-file preview.
 
@@ -58,7 +58,7 @@ export function header(ctx, current) {
     .map((n) => {
       const on = section === n.route ? ` aria-current="page"` : "";
       if (n.route === "disciplines") {
-        return `<li class="has-menu"><details><summary data-nav="disciplines"${on}>Disciplines</summary><ul class="menu">${disc}<li><a href="${ctx.href("disciplines")}">All disciplines</a></li></ul></details></li>`;
+        return `<li class="has-menu"><details><summary data-nav="disciplines"${on}>Categories</summary><ul class="menu">${disc}<li><a href="${ctx.href("disciplines")}">All categories</a></li></ul></details></li>`;
       }
       return `<li><a href="${ctx.href(n.route)}" data-nav="${n.route}"${on}>${esc(n.label)}</a></li>`;
     })
@@ -81,10 +81,10 @@ export function footer(ctx) {
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <p class="foot-name">${esc(site.wordmark)}</p>
-      <p>The ${site.year} directory of UI/UX design agencies, compared on the facts buyers need.</p>
-      <p>Reviewed ${esc(site.reviewed)}. No agency pays for a place on this site.</p>
+      <p>The ${site.year} directory of mobile app design firms, compared on the facts buyers need.</p>
+      <p>Reviewed ${esc(site.reviewed)}. No firm pays for a place on this site.</p>
     </div>
-    ${col("Directory", [["agencies", "All agencies"], ...disciplines.map((d) => [`discipline:${d.slug}`, d.name])])}
+    ${col("Directory", [["agencies", "All firms"], ...disciplines.map((d) => [`discipline:${d.slug}`, d.name])])}
     ${col("Read", [["guides", "Guides"], ...guides.map((g) => [`guide:${g.slug}`, g.title.replace(/ in \d{4}\?$/, "?")])])}
     ${col("About", [["method", "How we review"], ["contact", "Contact and corrections"]])}
   </div>
@@ -119,6 +119,9 @@ function facts(a) {
 }
 
 function logoImg(ctx, a, size = 48) {
+  if (!a.logo) {
+    return `<span class="logo initials" aria-hidden="true" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.45)}px">${esc(a.name[0])}</span>`;
+  }
   return `<img class="logo" src="${ctx.logo(a.logo)}" alt="" width="${size}" height="${size}" loading="lazy">`;
 }
 
@@ -146,7 +149,7 @@ function entry(ctx, a, rank, total, note) {
 }
 
 function compareTable(ctx, list) {
-  const head = ["Agency", "Base", "Founded", "Team", "Rate", "Builds it", "Clutch"];
+  const head = ["Firm", "Base", "Founded", "Team", "Rate", "Builds it", "Clutch"];
   const body = list
     .map((a) => {
       const cells = [
@@ -189,19 +192,19 @@ function homePage(ctx) {
     .join("");
 
   const disc = disciplines
-    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}"><h3>${esc(d.name)}</h3><p>${esc(d.short)}</p><span class="count">${inDiscipline(d.slug).length} agencies</span></a></li>`)
+    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}"><h3>${esc(d.name)}</h3><p>${esc(d.short)}</p><span class="count">${inDiscipline(d.slug).length} firms</span></a></li>`)
     .join("");
 
   const main = `
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      ${selected(`The ${total} best UI/UX design agencies for ${site.year}`, `Reviewed ${site.reviewed}`)}
-      <p class="lede">A short, checked list of the studios worth calling for product UI/UX, websites, mobile apps, design systems and branding. Each one comes with the facts you need to compare them, and the one thing we'd ask about before signing.</p>
-      <p class="method-note">Every fact is checked against the agency's own site and public profiles. Where an agency doesn't publish something, we say so. No agency pays for its place. <a href="${ctx.href("method")}">How we review</a></p>
+      ${selected(`The ${total} best mobile app design firms for ${site.year}`, `Reviewed ${site.reviewed}`)}
+      <p class="lede">A short, checked list of the firms worth calling to design your iOS or Android app, and often to build it too. Each one comes with the facts you need to compare them, and the one thing we'd ask about before signing.</p>
+      <p class="method-note">Every fact is checked against the firm's own site and public profiles. Where a firm doesn't publish something, we say so. No firm pays for its place. <a href="${ctx.href("method")}">How we review</a></p>
     </div>
-    <nav class="layers" aria-label="Jump to an agency">
-      <p class="lhead"><span>Layers</span><span>${total} agencies</span></p>
+    <nav class="layers" aria-label="Jump to a firm">
+      <p class="lhead"><span>Layers</span><span>${total} firms</span></p>
       <ol>${layers}</ol>
     </nav>
   </div>
@@ -210,15 +213,15 @@ function homePage(ctx) {
 <section class="band" aria-labelledby="problem-h">
   <div class="wrap">
     <h2 id="problem-h">Start from the problem you have</h2>
-    <p class="sub">Most teams hire an agency to fix one specific bottleneck. Find yours, then read those entries first.</p>
+    <p class="sub">Most teams hire a firm to fix one specific problem. Find yours, then read those entries first.</p>
     <ul class="problems">${problemRows}</ul>
   </div>
 </section>
 
 <section class="canvas" aria-labelledby="list-h">
   <div class="wrap">
-    <h2 id="list-h">The ${total} agencies</h2>
-    <p class="sub">Ranked on the strength and relevance of their shipped work, how clearly they sell it, and how much they publish about themselves.</p>
+    <h2 id="list-h">The ${total} firms</h2>
+    <p class="sub">Ranked on the apps they have shipped, the evidence behind them, and how much they publish about themselves.</p>
     <div class="entries">${agencies.map((a, i) => entry(ctx, a, i + 1, total)).join("")}</div>
   </div>
 </section>
@@ -226,7 +229,7 @@ function homePage(ctx) {
 <section class="band" aria-labelledby="compare-h">
   <div class="wrap">
     <h2 id="compare-h">The same facts, side by side</h2>
-    <p class="sub">"Not published" means the agency doesn't state it on its own site. Clutch scores are out of 5, with the number of reviews in brackets.</p>
+    <p class="sub">"Not published" means the firm doesn't state it on its own site. Clutch scores are out of 5, with the number of reviews in brackets.</p>
     ${compareTable(ctx, agencies)}
     <div class="sold-grid">${sold}</div>
   </div>
@@ -234,7 +237,7 @@ function homePage(ctx) {
 
 <section class="band tint" aria-labelledby="disc-h">
   <div class="wrap">
-    <h2 id="disc-h">Find agencies by the work you need</h2>
+    <h2 id="disc-h">Find firms by the app you're building</h2>
     <ul class="disc-list">${disc}</ul>
   </div>
 </section>
@@ -250,7 +253,7 @@ function homePage(ctx) {
   <div class="wrap two">
     <div>
       <h2 id="sign-h">Ask these before you sign</h2>
-      <p class="sub">Good agencies answer them without hesitating. Vague answers here usually mean vague work later.</p>
+      <p class="sub">Good firms answer them without hesitating. Vague answers here usually mean vague work later.</p>
     </div>
     <ul class="questions">${beforeYouSign.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
   </div>
@@ -258,7 +261,7 @@ function homePage(ctx) {
 
 <section class="band" aria-labelledby="fail-h">
   <div class="wrap">
-    <h2 id="fail-h">How agency projects usually go wrong</h2>
+    <h2 id="fail-h">How app projects usually go wrong</h2>
     <div class="fails">${failureModes.map((f) => `<div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("")}</div>
   </div>
 </section>
@@ -266,10 +269,10 @@ function homePage(ctx) {
 ${faqBlock(homeFaqs)}`;
 
   return {
-    title: `${total} Best UI/UX Design Agencies for ${site.year} | ${site.name}`,
+    title: `${total} Best Mobile App Design Firms for ${site.year} | ${site.name}`,
     description: site.description,
     main,
-    jsonld: [itemList(ctx, agencies, `Best UI/UX design agencies for ${site.year}`), faqLd(homeFaqs)],
+    jsonld: [itemList(ctx, agencies, `Best mobile app design firms for ${site.year}`), faqLd(homeFaqs)],
   };
 }
 
@@ -287,20 +290,20 @@ function agenciesPage(ctx) {
     .join("");
   const main = `
 <section class="hero small"><div class="wrap">
-  ${selected("All agencies", `${agencies.length} agencies`)}
-  <p class="lede">Every agency in the directory in rank order. Search by name, service, industry or client, or narrow to one discipline.</p>
+  ${selected("All firms", `${agencies.length} firms`)}
+  <p class="lede">Every firm in the directory in rank order. Search by name, service, industry or client, or narrow to one category.</p>
 </div></section>
 <section class="canvas"><div class="wrap">
   <div class="finder frame">
-    <label for="q">Search agencies</label>
-    <input id="q" type="search" placeholder="Try fintech, Webflow or Stripe" autocomplete="off">
-    <div class="filters" role="group" aria-label="Filter by discipline">${filters}</div>
+    <label for="q">Search firms</label>
+    <input id="q" type="search" placeholder="Try Flutter, fintech or iOS" autocomplete="off">
+    <div class="filters" role="group" aria-label="Filter by category">${filters}</div>
   </div>
-  <p class="result-count" id="count" aria-live="polite">${agencies.length} agencies</p>
+  <p class="result-count" id="count" aria-live="polite">${agencies.length} firms</p>
   <ul class="rows" id="rows">${rows}</ul>
-  <p class="empty" id="empty" hidden>No agency matches that search. Try a broader word, or choose All.</p>
+  <p class="empty" id="empty" hidden>No firm matches that search. Try a broader word, or choose All.</p>
 </div></section>`;
-  return { title: `All UI/UX design agencies | ${site.name}`, description: `Search and filter all ${agencies.length} UI/UX design agencies in the directory by discipline, service, industry and client.`, main };
+  return { title: `All mobile app design firms | ${site.name}`, description: `Search and filter all ${agencies.length} mobile app design firms in the directory by category, service, industry and client.`, main };
 }
 
 function agencyPage(ctx, a) {
@@ -324,7 +327,7 @@ function agencyPage(ctx, a) {
 <section class="hero small"><div class="wrap profile-head">
   ${logoImg(ctx, a, 72)}
   <div>
-    <p class="crumbs"><a href="${ctx.href("agencies")}">All agencies</a> / Rank ${i + 1} of ${agencies.length}</p>
+    <p class="crumbs"><a href="${ctx.href("agencies")}">All firms</a> / Rank ${i + 1} of ${agencies.length}</p>
     ${selected(a.name, a.tagline)}
   </div>
 </div></section>
@@ -345,7 +348,7 @@ function agencyPage(ctx, a) {
     </div>
     ${facts(a)}
   </div>
-  <nav class="pager" aria-label="More agencies">
+  <nav class="pager" aria-label="More firms">
     ${prev ? `<a href="${ctx.href(`agency:${prev.slug}`)}"><span>Previous</span>${esc(prev.name)}</a>` : "<span></span>"}
     ${next ? `<a class="nx" href="${ctx.href(`agency:${next.slug}`)}"><span>Next</span>${esc(next.name)}</a>` : ""}
   </nav>
@@ -360,15 +363,15 @@ function agencyPage(ctx, a) {
 function disciplinesPage(ctx) {
   const main = `
 <section class="hero small"><div class="wrap">
-  ${selected("Disciplines", `${disciplines.length} kinds of design work`)}
-  <p class="lede">The same agency can be excellent at product UI and average at branding. Pick the work you need and see who does it well.</p>
+  ${selected("Categories", `${disciplines.length} kinds of app`)}
+  <p class="lede">A firm that is excellent at consumer apps may have never shipped a banking app. Pick what you're building and see who has done it.</p>
 </div></section>
 <section class="band"><div class="wrap">
   <ul class="disc-list">${disciplines
-    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}"><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><span class="count">${inDiscipline(d.slug).length} agencies</span></a></li>`)
+    .map((d) => `<li><a href="${ctx.href(`discipline:${d.slug}`)}"><h2>${esc(d.name)}</h2><p>${esc(d.short)}</p><span class="count">${inDiscipline(d.slug).length} firms</span></a></li>`)
     .join("")}</ul>
 </div></section>`;
-  return { title: `UI/UX design disciplines | ${site.name}`, description: "Find UI/UX design agencies by discipline: product design, website design, mobile apps, design systems and branding.", main };
+  return { title: `Mobile app design firms by category | ${site.name}`, description: "Find mobile app design firms by category: design and development, fintech apps, healthcare apps and consumer apps.", main };
 }
 
 function disciplinePage(ctx, d) {
@@ -376,12 +379,12 @@ function disciplinePage(ctx, d) {
   const others = disciplines.filter((x) => x !== d);
   const main = `
 <section class="hero small"><div class="wrap">
-  <p class="crumbs"><a href="${ctx.href("disciplines")}">Disciplines</a> / ${esc(d.name)}</p>
-  ${selected(d.title, `${list.length} agencies, reviewed ${site.reviewed}`)}
+  <p class="crumbs"><a href="${ctx.href("disciplines")}">Categories</a> / ${esc(d.name)}</p>
+  ${selected(d.title, `${list.length} firms, reviewed ${site.reviewed}`)}
   <p class="lede">${esc(d.intro)}</p>
 </div></section>
 <section class="canvas"><div class="wrap">
-  <h2>The ${list.length} agencies</h2>
+  <h2>The ${list.length} firms</h2>
   <div class="entries">${list.map((a, i) => entry(ctx, a, i + 1, list.length)).join("")}</div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -389,17 +392,17 @@ function disciplinePage(ctx, d) {
   ${compareTable(ctx, list)}
 </div></section>
 <section class="band tint"><div class="wrap two">
-  <div><h2>Ask to see these</h2><p class="sub">Portfolios show the best screens. These show whether the agency can do the rest.</p></div>
+  <div><h2>Ask to see these</h2><p class="sub">Portfolios show the best screens. These show whether the firm can do the rest.</p></div>
   <ul class="questions">${d.askToSee.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
 </div></section>
 ${faqBlock(d.faqs, `${d.name}: questions buyers ask`)}
 <section class="band"><div class="wrap">
-  <h2>Other disciplines</h2>
-  <ul class="disc-list compact">${others.map((x) => `<li><a href="${ctx.href(`discipline:${x.slug}`)}"><h3>${esc(x.name)}</h3><span class="count">${inDiscipline(x.slug).length} agencies</span></a></li>`).join("")}</ul>
+  <h2>Other categories</h2>
+  <ul class="disc-list compact">${others.map((x) => `<li><a href="${ctx.href(`discipline:${x.slug}`)}"><h3>${esc(x.name)}</h3><span class="count">${inDiscipline(x.slug).length} firms</span></a></li>`).join("")}</ul>
 </div></section>`;
   return {
     title: `${d.title} | ${site.name}`,
-    description: `${d.short} Compare the ${list.length} best ${d.name.toLowerCase()} agencies on base, team, rates and what to watch for.`,
+    description: `${d.short} Compare the ${list.length} best firms on base, team, rates and what to watch for.`,
     main,
     jsonld: [itemList(ctx, list, d.title), faqLd(d.faqs)],
   };
@@ -409,12 +412,12 @@ function guidesPage(ctx) {
   const main = `
 <section class="hero small"><div class="wrap">
   ${selected("Guides", "For teams hiring a design partner")}
-  <p class="lede">Short, practical guides for the parts of hiring an agency that nobody explains: pricing, briefs and reading a portfolio.</p>
+  <p class="lede">Short, practical guides for the parts of hiring an app design firm that nobody explains: pricing, briefs and the build choice.</p>
 </div></section>
 <section class="band"><div class="wrap">
   <ul class="disc-list">${guides.map((g) => `<li><a href="${ctx.href(`guide:${g.slug}`)}"><h2>${esc(g.title)}</h2><p>${esc(g.summary)}</p></a></li>`).join("")}</ul>
 </div></section>`;
-  return { title: `Guides to hiring a UI/UX design agency | ${site.name}`, description: "Practical guides to hiring a UI/UX design agency: costs, writing a brief and reading case studies.", main };
+  return { title: `Guides to hiring a mobile app design firm | ${site.name}`, description: "Practical guides to hiring a mobile app design firm: costs, writing a brief and choosing native or cross-platform.", main };
 }
 
 function guidePage(ctx, g) {
@@ -428,7 +431,7 @@ function guidePage(ctx, g) {
   <p class="lede">${esc(g.summary)}</p>
 </div></section>
 <section class="band"><div class="wrap narrow article">${body}
-  <div class="next-step"><p>Ready to compare agencies?</p><a class="btn" href="${ctx.href("home")}">See the ${agencies.length} best UI/UX design agencies</a></div>
+  <div class="next-step"><p>Ready to compare firms?</p><a class="btn" href="${ctx.href("home")}">See the ${agencies.length} best mobile app design firms</a></div>
 </div></section>`;
   return { title: `${g.title} | ${site.name}`, description: g.summary, main };
 }
@@ -436,45 +439,45 @@ function guidePage(ctx, g) {
 function methodPage(ctx) {
   const main = `
 <section class="hero small"><div class="wrap narrow">
-  ${selected("How we review agencies", `Last full review ${site.reviewed}`)}
-  <p class="lede">This directory is short on purpose. An agency is listed only when we can confirm its work and describe its trade-offs honestly.</p>
+  ${selected("How we review firms", `Last full review ${site.reviewed}`)}
+  <p class="lede">This directory is short on purpose. A firm is listed only when we can confirm its apps and describe its trade-offs honestly.</p>
 </div></section>
 <section class="band"><div class="wrap narrow article">
   <ol class="steps">${methodSteps.map((s) => `<li><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></li>`).join("")}</ol>
   <h2>What decides the order</h2>
-  <p>Agencies are ranked on the strength and relevance of their shipped work, the evidence behind it (named clients, case studies and independent reviews), and how openly they publish their model, team and pricing. Within each discipline page, the same order is kept.</p>
+  <p>Firms are ranked on the strength and relevance of the apps they have shipped, the evidence behind them (named clients, case studies and independent reviews), and how openly they publish their model, team and pricing. Within each category page, the same order is kept.</p>
   <h2>What we leave out</h2>
-  <p>We exclude agencies that no longer offer design, that show no shipped work, or whose public facts we can't confirm. We don't accept payment for listings, positions or reviews.</p>
+  <p>We exclude firms that don't design mobile apps, that show no shipped apps, or whose public facts we can't confirm. We don't accept payment for listings, positions or reviews.</p>
   <h2>Spotted something out of date?</h2>
-  <p>Agencies change quickly. If a fact here is wrong, <a href="${ctx.href("contact")}">tell us</a> with a link to the source and we'll correct it.</p>
+  <p>Firms change quickly. If a fact here is wrong, <a href="${ctx.href("contact")}">tell us</a> with a link to the source and we'll correct it.</p>
 </div></section>`;
-  return { title: `How we review UI/UX design agencies | ${site.name}`, description: "How the Best UI/UX Design Agency directory checks, ranks and re-reviews every agency it lists.", main };
+  return { title: `How we review mobile app design firms | ${site.name}`, description: "How the Mobile App Design Firms directory checks, ranks and re-reviews every firm it lists.", main };
 }
 
 function contactPage(ctx) {
   const main = `
 <section class="hero small"><div class="wrap narrow">
   ${selected("Contact", "We reply within two working days")}
-  <p class="lede">One inbox for corrections, agency suggestions and questions from teams choosing a partner.</p>
+  <p class="lede">One inbox for corrections, firm suggestions and questions from teams choosing an app partner.</p>
 </div></section>
 <section class="band"><div class="wrap narrow article">
   <div class="mail frame"><p>Email us at</p><a class="big" href="mailto:${esc(site.email)}">${esc(site.email)}</a></div>
   <h2>Correcting a listing</h2>
-  <p>Send the agency name, the fact that's wrong, and a link to where the right one is published. We update listings at each review and correct clear errors sooner.</p>
-  <h2>Suggesting an agency</h2>
-  <p>Send its website and two or three case studies of shipped work. We review suggestions at the next review date. Listing is free and can't be bought.</p>
-  <h2>Help choosing an agency</h2>
+  <p>Send the firm's name, the fact that's wrong, and a link to where the right one is published. We update listings at each review and correct clear errors sooner.</p>
+  <h2>Suggesting a firm</h2>
+  <p>Send its website and links to two or three apps it has shipped. We review suggestions at the next review date. Listing is free and can't be bought.</p>
+  <h2>Help choosing a firm</h2>
   <p>Tell us what you're building, your timeline and budget range, and we'll point you to the entries worth reading first.</p>
 </div></section>`;
-  return { title: `Contact | ${site.name}`, description: "Contact the Best UI/UX Design Agency directory to correct a listing, suggest an agency or get help choosing.", main };
+  return { title: `Contact | ${site.name}`, description: "Contact the Mobile App Design Firms directory to correct a listing, suggest a firm or get help choosing.", main };
 }
 
 export function notFoundPage(ctx) {
   const main = `
 <section class="hero small"><div class="wrap narrow">
   ${selected("This page isn't on the canvas", "404")}
-  <p class="lede">The link may be old or mistyped. Start from the full list, or pick a discipline.</p>
-  <p><a class="btn" href="${ctx.href("home")}">See the ${agencies.length} best agencies</a></p>
+  <p class="lede">The link may be old or mistyped. Start from the full list, or pick a category.</p>
+  <p><a class="btn" href="${ctx.href("home")}">See the ${agencies.length} best firms</a></p>
 </div></section>`;
   return { title: `Page not found | ${site.name}`, description: site.description, main };
 }

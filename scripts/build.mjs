@@ -23,9 +23,9 @@ function pathOf(key) {
   const [kind, slug] = key.split(":");
   switch (kind) {
     case "home": return "/";
-    case "agencies": return "/agencies/";
-    case "agency": return `/agencies/${slug}/`;
-    case "disciplines": return "/disciplines/";
+    case "agencies": return "/firms/";
+    case "agency": return `/firms/${slug}/`;
+    case "disciplines": return "/categories/";
     case "discipline": return `/${slug}/`;
     case "guides": return "/guides/";
     case "guide": return `/guides/${slug}/`;
@@ -38,7 +38,7 @@ function pathOf(key) {
 // Route key -> hash in the single-file preview.
 function hashOf(key) {
   const [kind, slug] = key.split(":");
-  return { home: "home", agency: `agency-${slug}`, discipline: slug, guide: `guide-${slug}`, method: "how-we-review" }[kind] ?? kind;
+  return { home: "home", agencies: "firms", agency: `firm-${slug}`, disciplines: "categories", discipline: slug, guide: `guide-${slug}`, method: "how-we-review" }[kind] ?? kind;
 }
 
 const abs = (key) => site.url + pathOf(key);
@@ -123,7 +123,7 @@ async function buildPreview() {
   await mkdir(preview, { recursive: true });
   // Logos ship beside the page and load by relative path.
   await mkdir(join(preview, "logos"), { recursive: true });
-  for (const a of agencies) await copyFile(join(root, "public", "logos", a.logo), join(preview, "logos", a.logo));
+  for (const a of agencies.filter((x) => x.logo)) await copyFile(join(root, "public", "logos", a.logo), join(preview, "logos", a.logo));
   const ctx = { href: (k) => `#${hashOf(k)}`, abs, logo: (f) => `logos/${f}` };
 
   const all = routes();
@@ -145,7 +145,7 @@ async function buildPreview() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(homeTitle)}</title>
-<meta name="claude:search" content="A web directory ranking the ten best UI/UX design agencies for 2027, with a profile page for each agency, pages by discipline such as product design, website design, mobile apps, design systems and branding, buyer guides and a searchable agency list. The look borrows from design tools: headlines sit in a blue selection frame, the ranking is shown as a layers panel and trade-offs appear on yellow sticky notes. It resembles an agency directory or buyer's guide like Clutch or a top-ten listicle.">
+<meta name="claude:search" content="A web directory ranking the ten best mobile app design firms for 2027, with a profile page for each firm, category pages for design and development, fintech, healthcare and consumer apps, buyer guides and a searchable firm list. The look borrows from design tools: headlines sit in a blue selection frame, the ranking is shown as a layers panel and trade-offs appear on yellow sticky notes. It resembles an agency directory or buyer guide like Clutch or a top-ten listicle.">
 <meta name="description" content="${esc(site.description)}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
