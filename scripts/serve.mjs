@@ -1,11 +1,11 @@
-// Serves dist/ at http://localhost:4321 with clean URLs. No dependencies.
+// Serves dist/ at http://localhost:4322 with clean URLs. No dependencies.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, extname, dirname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-const port = Number(process.env.PORT) || 4321;
+const port = Number(process.env.PORT) || 4322;
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain" };
 
 createServer(async (req, res) => {
